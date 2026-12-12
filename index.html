@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krea 2 Style Library</title>
-<meta name="claude:search" content="Krea 2 Style Library: a searchable contact sheet of 363 image-generation style prompts grouped by category, most with an example picture. Type a subject, pick a style and copy the finished prompt; switch between Styles, Gallery and Prompts views. Dark film-strip look with numbered frames. Also called a prompt library, style gallery or style reference.">
+<title>Style Atlas</title>
+<meta name="claude:search" content="Style Atlas: a searchable library of 363 art-style prompts for AI image generators, grouped by category, each with an example picture. Type a subject, pick a style and copy the finished prompt; switch between Styles, Gallery and Prompts views, or spin Random. Formerly Krea 2 Style Library. Also called a prompt library, style gallery or style reference.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -545,7 +545,7 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
 <div class="app" id="app">
   <div class="strip" aria-hidden="true" id="strip"></div>
   <header class="top">
-    <p class="brand"><small>Krea 2</small>Style Library</p>
+    <p class="brand">Style Atlas</p>
     <div class="find">
     <div class="field">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
@@ -577,7 +577,7 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
         <p id="summary">Loading styles…</p>
         <p class="intro" id="intro">Each frame is one look. The bar at the bottom shows the prompt a frame will copy, with your subject already in it.</p>
       </div>
-      <img class="banner" id="banner" src="banner.jpg?v=2" width="1800" height="497" alt="Krea2 Style &amp; Prompt Library: one portrait shown in anime, watercolor, comic, sketch and cinematic styles">
+      <img class="banner" id="banner" src="banner.jpg?v=3" width="1800" height="497" alt="Style Atlas: one portrait shown in anime, watercolor, comic, sketch and cinematic styles">
     </header>
     <div class="results" id="results"></div>
   </main>
@@ -727,7 +727,7 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
   </div>
   <div class="h-body" id="h-body" tabindex="-1">
     <section>
-      <p class="h-lead">This is a library of art styles for Krea 2. Each style is a ready-made description of a look. You choose a look, say what the picture shows, and copy the finished prompt.</p>
+      <p class="h-lead">This is a library of art styles for AI image generators. Each style is a ready-made description of a look. You choose a look, say what the picture shows, and copy the finished prompt into the generator you use.</p>
       <div class="steps">
         <div class="h-card">
           <div class="ill" aria-hidden="true"><span class="mini-card"><b><i></i>Ghibli Style</b><span>A gentle, hand-painted animation illustration style built on soft…</span></span></div>
@@ -740,9 +740,9 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
           <p>Type it in the Subject box in the black bar at the bottom. Leave it empty to copy the style by itself.</p>
         </div>
         <div class="h-card">
-          <div class="ill" aria-hidden="true"><span class="btn">Copy prompt</span><span class="arrow">→</span><span class="mini-box">Paste in Krea 2</span></div>
+          <div class="ill" aria-hidden="true"><span class="btn">Copy prompt</span><span class="arrow">→</span><span class="mini-box">Paste in your generator</span></div>
           <h4>Copy and paste</h4>
-          <p>Point at a frame and select Copy prompt, then paste it into Krea 2. To change the wording first, open the style and edit the text under Prompt to copy.</p>
+          <p>Point at a frame and select Copy prompt, then paste it into your image generator. To change the wording first, open the style and edit the text under Prompt to copy.</p>
         </div>
       </div>
     </section>
@@ -823,7 +823,7 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
 
     <section>
       <h3>Credits</h3>
-      <p>The original 286 styles are based on the <a href="https://www.reddit.com/r/StableDiffusion/comments/1uzdj7o/krea_2_styles_wildcards_txt/" target="_blank" rel="noopener">Krea 2 Styles / Wildcards list</a> shared on r/StableDiffusion. Thank you to the person who put that list together and published it.</p>
+      <p>The original 286 styles are based on the <a href="https://www.reddit.com/r/StableDiffusion/comments/1uzdj7o/krea_2_styles_wildcards_txt/" target="_blank" rel="noopener">Krea 2 Styles / Wildcards list</a> shared on r/StableDiffusion. Thank you to the person who put that list together and published it. The example pictures were made with Krea 2, and the prompts have also been tried in ChatGPT.</p>
     </section>
   </div>
 </div>
@@ -1873,7 +1873,7 @@ function openEditor(mode,sid,seed){
   $("e-save").textContent=isSc?(sc?"Save changes":"Add shortcut"):isP?(pr?"Save changes":"Save prompt"):mode==="new"?"Save style":"Save changes";
   $("e-text-label").textContent=isSc?"Text to add":isP?"Prompt":"Style prompt";
   $("e-help").textContent=isSc?"Goes at the end of every prompt you copy while this shortcut is switched on."
-    :isP?"The whole prompt, as you would paste it into Krea 2."
+    :isP?"The whole prompt, as you would paste it into your image generator."
     :'Finish with "Influenced by: name, name" and those names appear as references on the card.';
   var del=$("e-delete"),res=$("e-restore");
   del.classList.remove("sure");del.textContent="Delete";
@@ -2147,7 +2147,7 @@ $("d-hint").addEventListener("click",function(e){if(e.target.id==="d-reset"){$("
 $("d-copy").addEventListener("click",function(){
   var btn=this,ta=$("d-text");
   copyText(ta.value).then(function(ok){
-    if(ok){flash(btn,"Copied");$("d-msg").textContent="Ready to paste into Krea 2.";}
+    if(ok){flash(btn,"Copied");$("d-msg").textContent="Ready to paste into your image generator.";}
     else{ta.focus();ta.select();$("d-msg").textContent=BLOCKED;}
   });
 });
