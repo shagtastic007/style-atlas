@@ -452,6 +452,25 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
 .f :is(input,select,textarea):focus-visible{outline-offset:0;border-color:var(--ink);border-radius:var(--r)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{margin:0;font-size:14px;color:var(--danger)}
+/* New style from a picture: the page cannot read a picture itself, so it hands the person an instruction for an AI chat and reads the answer back. */
+.from{display:grid;gap:10px}
+.from-drop{display:grid;gap:3px;width:100%;padding:12px 14px;border:1px dashed var(--muted);border-radius:var(--r);background:none;text-align:left;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.from-drop strong{font:700 14.5px/1.3 var(--body);color:var(--ink)}
+.from-drop:hover,.modal.over .from-drop{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.from-steps{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.from-steps img{width:132px;height:132px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.from-steps ol{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px;line-height:1.45}
+.from-steps li>.btn{margin:0 6px 4px 0}
+.from-steps label{display:block;margin-bottom:6px}
+.from-steps textarea{display:block;width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);line-height:1.45;resize:vertical}
+.from-steps textarea:focus-visible{outline-offset:0;border-color:var(--ink);border-radius:var(--r)}
+.from-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.from-foot .d-hint{margin:0;flex:1 1 220px}
+.main.over{outline:3px dashed var(--ink);outline-offset:-10px}
+.backup{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.backup label{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.backup input[type=checkbox]{width:16px;height:16px;accent-color:var(--edge);margin:0}
+@media (max-width:560px){.from-steps{grid-template-columns:1fr}.from-steps img{width:100%;height:160px}}
 .m-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 18px;border-top:1px solid var(--line)}
 .grow{flex:1}
 
@@ -697,6 +716,19 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
     <button class="icon" id="e-close" type="button" aria-label="Close">×</button>
   </div>
   <div class="m-body">
+    <div class="from" id="f-from" hidden>
+      <button class="from-drop" id="from-drop" type="button"><strong>Start from a picture</strong><span>Drop a picture here, paste one, or select this box to choose a file. An AI chat describes its look, and the answer fills in this form.</span></button>
+      <input type="file" id="from-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <div class="from-steps" id="from-steps" hidden>
+        <img id="from-img" alt="The picture the new style is taken from">
+        <ol>
+          <li><button class="btn" id="from-copy" type="button"><span>Copy instruction</span></button><button class="btn" id="from-copyimg" type="button"><span>Copy picture</span></button></li>
+          <li>Paste both into ChatGPT, Claude, Gemini or another AI chat that reads pictures. If the picture will not paste there, attach the file.</li>
+          <li><label for="from-answer">Paste the answer here</label><textarea id="from-answer" spellcheck="false" maxlength="8000"></textarea></li>
+        </ol>
+        <div class="from-foot"><p class="d-hint" id="from-msg" role="status"></p><button class="linkbtn" id="from-clear" type="button">Remove picture</button></div>
+      </div>
+    </div>
     <div class="f" id="f-name"><label for="e-name" id="e-name-label">Name</label><input id="e-name" type="text" maxlength="120" autocomplete="off"></div>
     <div class="two" id="f-cat">
       <div class="f"><label for="e-cat">Category</label><select id="e-cat"></select></div>
@@ -776,7 +808,7 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
         <div class="h-card">
           <div class="ill" aria-hidden="true"><span class="btn"><span>+</span> New style</span><span class="tag">Custom</span><span class="tag">Edited</span></div>
           <h4>Your own styles</h4>
-          <p>New style adds a style to any category, or to a new category you name. Open a style and choose Edit style to change or delete it. Built-in styles you change or delete can be restored.</p>
+          <p>New style adds a style to any category, or to a new category you name. To take a style from a picture, drop the picture on the page or into New style: you get an instruction to paste with it into an AI chat, and the answer fills in the form. Open a style and choose Edit style to change or delete it. Built-in styles you change or delete can be restored.</p>
         </div>
         <div class="h-card">
           <div class="ill" aria-hidden="true">
@@ -819,6 +851,14 @@ kbd{font:500 11.5px var(--body);border:1px solid var(--line);border-bottom-width
     <section>
       <h3>Where your things are kept</h3>
       <p id="h-saved"></p>
+      <p>A backup is one file holding your styles, favorites, shortcuts, saved prompts and, if you choose, your pictures. Export one to keep a copy or to move to another browser or device, and import it there. Importing adds to what is already here: where the same item is in both, the one in the file is used.</p>
+      <div class="backup">
+        <button class="btn" id="bk-export" type="button">Export backup</button>
+        <button class="btn" id="bk-import" type="button">Import backup</button>
+        <label><input type="checkbox" id="bk-pics" checked> <span id="bk-pics-label">Include my pictures</span></label>
+        <input type="file" id="bk-file" accept=".json,application/json" hidden>
+      </div>
+      <p id="bk-msg" role="status"></p>
     </section>
 
     <section>
@@ -1177,20 +1217,24 @@ function scaled(src,max,q){
   var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);
   return new Promise(function(res,rej){c.toBlob(function(b){if(b) res({blob:b,w:w,h:h}); else rej({code:"decode"});},"image/jpeg",q);});
 }
-function storeShot(sid,full,thumb){
-  var id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),at=Date.now();
+/* Saves one picture (two JPEG blobs) under the id given: a new picture, or one read back from a backup file. */
+function putShot(m,full,thumb){
   if(imgMode==="cloud"){
-    return assetsApi.upload(full.blob,{type:"image/jpeg"}).then(function(F){
-      return assetsApi.upload(thumb.blob,{type:"image/jpeg"}).then(function(T){
-        return cloud.shots.doc(id).set({sid:sid,full:F.id,thumb:T.id,w:full.w,h:full.h,at:at}).then(function(){
-          return {id:id,sid:sid,at:at,w:full.w,h:full.h,thumb:T.url,full:F.url,a:{full:F.id,thumb:T.id}};
+    return assetsApi.upload(full,{type:"image/jpeg"}).then(function(F){
+      return assetsApi.upload(thumb,{type:"image/jpeg"}).then(function(T){
+        return cloud.shots.doc(m.id).set({sid:m.sid,full:F.id,thumb:T.id,w:m.w,h:m.h,at:m.at}).then(function(){
+          return {id:m.id,sid:m.sid,at:m.at,w:m.w,h:m.h,thumb:T.url,full:F.url,a:{full:F.id,thumb:T.id}};
         },function(e){assetsApi.delete(T.id).catch(noop);throw e;});
       }).catch(function(e){assetsApi.delete(F.id).catch(noop);throw e;});
     });
   }
-  return idbReq("readwrite",function(st){return st.put({id:id,sid:sid,at:at,w:full.w,h:full.h,full:full.blob,thumb:thumb.blob});}).then(function(){
-    return {id:id,sid:sid,at:at,w:full.w,h:full.h,thumb:URL.createObjectURL(thumb.blob),full:URL.createObjectURL(full.blob),a:null};
+  return idbReq("readwrite",function(st){return st.put({id:m.id,sid:m.sid,at:m.at,w:m.w,h:m.h,full:full,thumb:thumb});}).then(function(){
+    return {id:m.id,sid:m.sid,at:m.at,w:m.w,h:m.h,thumb:URL.createObjectURL(thumb),full:URL.createObjectURL(full),a:null};
   });
+}
+function storeShot(sid,full,thumb){
+  var id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  return putShot({id:id,sid:sid,at:Date.now(),w:full.w,h:full.h},full.blob,thumb.blob);
 }
 function imgError(e){
   var c=e&&e.code;
@@ -1865,6 +1909,7 @@ function openEditor(mode,sid,seed){
   var it=isStyle&&sid?BYSID[sid]:null,sc=isSc&&sid?findShortcut(sid):null,pr=isP&&sid?LIB.prompts[sid]:null;
   ed={mode:mode,sid:sid||null,seed:seed||null};
   edFocus=document.activeElement;
+  fromReset();$("f-from").hidden=mode!=="new";
   $("f-cat").hidden=!isStyle;$("f-tags").hidden=!isP;
   $("e-name-label").textContent=isSc?"Button label":isP?"Title":"Name";
   $("e-name").maxLength=isSc?40:120;
@@ -1903,6 +1948,7 @@ function openEditor(mode,sid,seed){
 }
 function closeEditor(){
   ed=null;$("e-scrim").hidden=true;$("editor").hidden=true;
+  fromReset();
   if(edFocus&&document.contains(edFocus)) edFocus.focus();
   edFocus=null;
 }
@@ -1950,7 +1996,7 @@ function saveEditor(){
   if(!cat){showErr("Type a name for the new category.");$("e-newcat").focus();return;}
   if(!text){showErr("Type the style prompt.");$("e-text").focus();return;}
   text=text.replace(/\s*\n\s*/g," ");
-  var sid=ed.sid,it=sid?BYSID[sid]:null,isNew=ed.mode==="new";
+  var sid=ed.sid,it=sid?BYSID[sid]:null,isNew=ed.mode==="new",pic=isNew?fromFile:null;
   if(isNew){
     sid="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     putStyle(sid,{kind:"custom",base:"",cat:cat,name:name,text:text,at:Date.now()});
@@ -1969,9 +2015,265 @@ function saveEditor(){
     setView(byKey[made.cat].slug);
     var card=document.querySelector('.card[data-sid="'+sid+'"]');
     if(card){card.scrollIntoView({block:"center"});card.querySelector(".open").focus();}
+    if(pic) addImages(sid,[pic]);      /* the picture the style was taken from becomes its thumbnail */
   }else refresh();
   say(name+" saved");
 }
+
+/* ---------- a style from a picture ---------- */
+/* A page with no server cannot look at a picture. So it gives the person an instruction to paste,
+   with the picture, into an AI chat that can, and turns the answer into the fields of a new style. */
+var fromFile=null,fromUrl="";
+function fromMsg(t){$("from-msg").textContent=t||"";}
+function fromReset(){
+  if(fromUrl){try{URL.revokeObjectURL(fromUrl);}catch(e){}}
+  fromFile=null;fromUrl="";
+  $("from-img").removeAttribute("src");$("from-answer").value="";fromMsg("");
+  $("from-steps").hidden=true;$("from-drop").hidden=false;
+  $("editor").classList.remove("over");
+}
+function setFrom(file){
+  if(!file||!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){showErr("That file is not a picture. Use PNG, JPEG or WebP.");return;}
+  fromReset();fromFile=file;fromUrl=URL.createObjectURL(file);
+  $("from-img").src=fromUrl;$("from-drop").hidden=true;$("from-steps").hidden=false;
+  $("from-copyimg").hidden=!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+  showErr("");
+  fromMsg(imgMode==="cloud"||imgMode==="local"?"The picture becomes the new style's thumbnail when you save.":"");
+  $("from-copy").focus();
+}
+function fromInstruction(){
+  return "Look at the attached picture and describe its visual style, so that an AI image generator can give any subject the same look.\n\n"
+    +"Describe only the style: the medium and materials, linework, shapes, color palette, lighting, texture, level of detail and mood. "
+    +"Leave out what the picture shows: no people, objects, places or story. Do not name any artist.\n\n"
+    +"Answer in exactly this form, with nothing before or after it:\n\n"
+    +"Name: a short name for the style, two to four words\n"
+    +"Category: the closest of these: "+CATS.map(function(c){return c.label;}).join(", ")+"\n"
+    +"Style: one paragraph of 60 to 110 words, a single flowing description that begins \"A\" and continues \"style built on\"\n"
+    +"Influenced by: three or four art movements, techniques or traditions, separated by commas";
+}
+/* Reads the answer back. Chats add bold marks, bullets and code fences, so those are dropped first. */
+function parseAnswer(raw){
+  var t=String(raw||"").replace(/\r/g,"").replace(/```[a-z]*/gi,"").replace(/\*\*|__/g,"").replace(/^[ \t]*(?:[-*•>]|#+)[ \t]+/gm,"");
+  var re=/^[ \t]*(Name|Category|Style|Influenced by)[ \t]*:[ \t]*/gim,m,marks=[],got={};
+  while((m=re.exec(t))) marks.push({k:m[1].toLowerCase(),s:m.index,e:re.lastIndex});
+  marks.forEach(function(x,i){
+    var v=t.slice(x.e,i+1<marks.length?marks[i+1].s:t.length).replace(/\s+/g," ").replace(/^[\s"'“”<\[]+|[\s"'“”>\]]+$/g,"");
+    if(!(x.k in got)) got[x.k]=v;
+  });
+  var text=got.style||"";
+  if(!text&&!marks.length){text=t.replace(/\s+/g," ").trim();if(text.length<40) return null;}
+  if(!text) return null;
+  if(got["influenced by"]&&!/Influenced by:/i.test(text)) text=text.replace(/[.\s]+$/,"")+". Influenced by: "+got["influenced by"].replace(/[.\s]+$/,"")+".";
+  var cat="",want=(got.category||"").toLowerCase().replace(/[.\s]+$/,"");
+  CATS.forEach(function(c){if(!cat&&want&&(c.key.toLowerCase()===want||c.label.toLowerCase()===want)) cat=c.key;});
+  return {name:(got.name||"").replace(/[.\s]+$/,"").slice(0,120),cat:cat,text:text.slice(0,6000)};
+}
+function useAnswer(){
+  var raw=$("from-answer").value;
+  if(!raw.trim()){fromMsg("");return;}
+  var a=parseAnswer(raw);
+  if(!a){fromMsg('That does not look like the answer. Paste all of it, from "Name:" to the end.');return;}
+  if(a.name) $("e-name").value=a.name;
+  if(a.cat){$("e-cat").value=a.cat;$("f-newcat").hidden=true;}
+  $("e-text").value=a.text;
+  showErr("");
+  fromMsg(a.name?"Name, category and style prompt are filled in below. Check them, then save.":"The style prompt is filled in below. Give the style a name, then save.");
+}
+$("from-drop").addEventListener("click",function(){$("from-file").click();});
+$("from-file").addEventListener("change",function(){var f=(this.files||[])[0];this.value="";if(f&&ed&&ed.mode==="new") setFrom(f);});
+$("from-clear").addEventListener("click",function(){fromReset();$("from-drop").focus();});
+$("from-answer").addEventListener("input",useAnswer);
+$("from-copy").addEventListener("click",function(){
+  var b=this,text=fromInstruction();
+  copyText(text).then(function(ok){
+    if(ok){flash(b,"Copied");fromMsg("Instruction copied. Paste it into the AI chat together with the picture.");return;}
+    var ta=$("from-answer");ta.value=text;ta.focus();ta.select();
+    fromMsg("Copying is blocked here. The instruction is selected in the box: press Ctrl+C or ⌘C, then paste the answer over it.");
+  });
+});
+$("from-copyimg").addEventListener("click",function(){
+  var b=this;if(!fromFile) return;
+  var fail=function(){fromMsg("This browser will not copy pictures. Attach the picture file in the AI chat instead.");};
+  /* Clipboards take PNG only. The picture is handed over as a promise so the copy still counts as part of this click. */
+  var png=decode(fromFile).then(function(src){
+    var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height,k=Math.min(1,2048/Math.max(sw,sh));
+    var c=document.createElement("canvas");c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);if(src.close) src.close();
+    return new Promise(function(res,rej){c.toBlob(function(x){if(x) res(x); else rej(new Error("png"));},"image/png");});
+  });
+  try{
+    navigator.clipboard.write([new ClipboardItem({"image/png":png})]).then(function(){flash(b,"Copied");fromMsg("Picture copied. Paste it into the AI chat, then copy the instruction.");},fail);
+  }catch(e){png.catch(noop);fail();}
+});
+(function(){
+  var hasFiles=function(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],"Files")>=0;};
+  var pick=function(e){return [].slice.call(e.dataTransfer.files||[]).filter(function(f){return /^image\//.test(f.type);})[0]||null;};
+  var m=$("main"),box=$("editor");
+  var idle=function(){return loaded&&!openSid&&!ed&&!lbId&&!helpOpen&&!cmpOpen&&!slot&&kind()==="styles";};
+  m.addEventListener("dragover",function(e){if(hasFiles(e)&&idle()){e.preventDefault();m.classList.add("over");}});
+  m.addEventListener("dragleave",function(e){if(!m.contains(e.relatedTarget)) m.classList.remove("over");});
+  m.addEventListener("drop",function(e){
+    m.classList.remove("over");
+    if(!hasFiles(e)||!idle()) return;
+    e.preventDefault();
+    var f=pick(e);openEditor("new");
+    if(f) setFrom(f); else showErr("That file is not a picture. Use PNG, JPEG or WebP.");
+  });
+  box.addEventListener("dragover",function(e){if(hasFiles(e)&&ed&&ed.mode==="new"){e.preventDefault();box.classList.add("over");}});
+  box.addEventListener("dragleave",function(e){if(!box.contains(e.relatedTarget)) box.classList.remove("over");});
+  box.addEventListener("drop",function(e){
+    box.classList.remove("over");
+    if(!hasFiles(e)||!ed||ed.mode!=="new") return;
+    e.preventDefault();
+    var f=pick(e);
+    if(f) setFrom(f); else showErr("That file is not a picture. Use PNG, JPEG or WebP.");
+  });
+  /* A file dropped anywhere else must not make the browser leave the page to show it. */
+  window.addEventListener("dragover",function(e){if(hasFiles(e)) e.preventDefault();});
+  window.addEventListener("drop",function(e){if(hasFiles(e)) e.preventDefault();});
+})();
+
+/* ---------- backup ---------- */
+/* One JSON file: what LIB holds, a few settings, and (if asked) the person's own pictures as JPEG data. */
+var bkBusy=false,JPEG="data:image/jpeg;base64,";
+function bkMsg(t){$("bk-msg").textContent=t||"";}
+function asData(blob){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){var s=String(fr.result),i=s.indexOf(",");if(i<0) rej(new Error("read")); else res(JPEG+s.slice(i+1));};
+    fr.onerror=function(){rej(fr.error);};
+    fr.readAsDataURL(blob);
+  });
+}
+function fromData(u){
+  if(typeof u!=="string"||u.length>16e6||u.slice(0,JPEG.length)!==JPEG) return null;
+  try{
+    var bin=atob(u.slice(JPEG.length)),a=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+    return a.length>3&&a[0]===0xff&&a[1]===0xd8?new Blob([a],{type:"image/jpeg"}):null;
+  }catch(e){return null;}
+}
+function shotBlobs(x){
+  if(imgMode==="local") return idbReq("readonly",function(st){return st.get(x.id);}).then(function(r){if(!r||!r.full||!r.thumb) throw new Error("gone");return {full:r.full,thumb:r.thumb};});
+  var get=function(u){return fetch(u).then(function(r){if(!r.ok) throw new Error("fetch");return r.blob();});};
+  return get(x.full).then(function(f){return get(x.thumb).then(function(t){return {full:f,thumb:t};});});
+}
+function saveFile(name,blob){
+  if(window.claude&&typeof window.claude.use==="function"){
+    return window.claude.use("downloads").then(function(d){
+      if(!d) throw {code:"unavailable"};
+      return d.save({filename:name,data:blob});
+    });
+  }
+  var u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){try{URL.revokeObjectURL(u);}catch(e){}},60000);
+  return Promise.resolve();
+}
+function plural(n,one,many){return n+" "+(n===1?one:many);}
+function exportBackup(){
+  if(bkBusy||!loaded) return;
+  bkBusy=true;
+  var pics=$("bk-pics").checked?Object.keys(SHOTS).map(function(id){return SHOTS[id];}).filter(function(x){return !x.builtin;}):[];
+  var head={app:"style-atlas",v:1,exported:new Date().toISOString(),
+    lib:{favs:Object.keys(LIB.favs),shortcuts:LIB.shortcuts||null,covers:LIB.covers,styles:LIB.styles,prompts:LIB.prompts},
+    prefs:{subject:state.subject,order:state.order,withName:state.withName,realism:state.realism,on:state.on}};
+  var parts=[JSON.stringify(head).slice(0,-1)+',"shots":['],kept=0,lost=0,p=Promise.resolve();
+  pics.forEach(function(x,i){
+    p=p.then(function(){
+      bkMsg("Reading picture "+(i+1)+" of "+pics.length+"…");
+      return shotBlobs(x).then(function(b){return asData(b.full).then(function(f){return asData(b.thumb).then(function(t){
+        parts.push((kept++?",":"")+JSON.stringify({id:x.id,sid:x.sid,at:x.at,w:x.w,h:x.h,full:f,thumb:t}));
+      });});}).catch(function(){lost++;});
+    });
+  });
+  var d=new Date(),name="style-atlas-backup-"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+".json";
+  p.then(function(){
+    parts.push("]}");bkMsg("Saving the file…");
+    return saveFile(name,new Blob(parts,{type:"application/json"}));
+  }).then(function(){
+    var n=Object.keys(LIB.styles).length,q=Object.keys(LIB.prompts).length;
+    bkMsg("Backup saved as "+name+", with "+plural(n,"style change","style changes")+", "+plural(q,"saved prompt","saved prompts")+" and "+plural(kept,"picture","pictures")+"."
+      +(lost?" "+plural(lost,"picture","pictures")+" could not be read and "+(lost===1?"was":"were")+" left out.":""));
+    say("Backup saved");
+  },function(e){
+    bkMsg(e&&e.code==="declined"?"The backup was not saved."
+      :e&&e.code==="too_large"?"The backup is too large to save here. Turn off Include my pictures and export again."
+      :"A file cannot be saved from this view. Open the page in a browser on a computer and export there.");
+  }).then(function(){bkBusy=false;});
+}
+function importBackup(file){
+  if(bkBusy||!loaded) return;
+  bkBusy=true;bkMsg("Reading the backup…");
+  var ok=/^[A-Za-z0-9_-]{1,64}$/,c={styles:0,prompts:0,favs:0,shots:0,lost:0},changed=false;
+  var read=file.text?file.text():new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result));};fr.onerror=function(){rej(fr.error);};fr.readAsText(file);});
+  read.then(function(t){
+    var d;try{d=JSON.parse(t);}catch(e){throw {code:"format"};}
+    if(!d||typeof d!=="object"||d.app!=="style-atlas"||!d.lib||typeof d.lib!=="object") throw {code:"format"};
+    var L=d.lib,obj=function(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{};};
+    changed=true;
+    Object.keys(obj(L.styles)).slice(0,3000).forEach(function(sid){
+      var b=ok.test(sid)?cleanBody(L.styles[sid]):null;
+      if(b){LIB.styles[sid]=b;pushStyle(sid,b);c.styles++;}
+    });
+    Object.keys(obj(L.prompts)).slice(0,1000).forEach(function(id){
+      var b=ok.test(id)?cleanPrompt(L.prompts[id]):null;
+      if(!b||(!LIB.prompts[id]&&Object.keys(LIB.prompts).length>=1000)) return;
+      LIB.prompts[id]=b;pushDoc("prompts",id,b);c.prompts++;
+    });
+    (Array.isArray(L.favs)?L.favs:[]).slice(0,5000).forEach(function(k){
+      if(typeof k==="string"&&k&&k.length<=400&&!LIB.favs[k]){LIB.favs[k]=1;c.favs++;}
+    });
+    var sc=readShortcuts({shortcuts:L.shortcuts});
+    if(sc&&sc.length){
+      var list=shortcuts().map(function(x){return {id:x.id,label:x.label,text:x.text};}),at={};
+      list.forEach(function(x,i){at[x.id]=i;});
+      sc.forEach(function(x){if(x.id in at) list[at[x.id]]=x; else if(list.length<30){at[x.id]=list.length;list.push(x);}});
+      var def=defaultShortcuts()[0];
+      LIB.shortcuts=(list.length===1&&list[0].id===def.id&&list[0].label===def.label&&list[0].text===def.text)?null:list;
+    }
+    var cv=readCovers({covers:L.covers});
+    Object.keys(cv).forEach(function(k){LIB.covers[k]=cv[k];});
+    var pf=obj(d.prefs);
+    if(typeof pf.subject==="string"){state.subject=pf.subject.slice(0,4000);store.set("k2.subject",state.subject);$("subject").value=state.subject;$("subject-clear").hidden=!state.subject;}
+    if(pf.order==="before"||pf.order==="after"){state.order=pf.order;store.set("k2.order",state.order);$("order").value=state.order;}
+    if(typeof pf.withName==="boolean"){state.withName=pf.withName;store.set("k2.withName",state.withName);$("withname").checked=state.withName;}
+    if(typeof pf.realism==="boolean"){state.realism=pf.realism;store.set("k2.realism",state.realism);$("realism").checked=state.realism;}
+    Object.keys(obj(pf.on)).slice(0,60).forEach(function(k){if(ok.test(k)&&pf.on[k]===true) state.on[k]=true;});
+    store.set("k2.on",state.on);
+    saveLocal();pushMeta();
+    var shots=Array.isArray(d.shots)?d.shots.slice(0,1000):[],can=imgMode==="cloud"||imgMode==="local",p=Promise.resolve();
+    shots.forEach(function(s,i){
+      p=p.then(function(){
+        if(!s||typeof s!=="object"||typeof s.id!=="string"||typeof s.sid!=="string"||!ok.test(s.id)||!ok.test(s.sid)||/^ex-/.test(s.id)){c.lost++;return;}
+        if(SHOTS[s.id]) return;                                   /* already here */
+        if(!can||ownCount()>=1000){c.lost++;return;}
+        var full=fromData(s.full),thumb=fromData(s.thumb);
+        if(!full||!thumb){c.lost++;return;}
+        bkMsg("Adding picture "+(i+1)+" of "+shots.length+"…");
+        return putShot({id:s.id,sid:s.sid,at:+s.at||Date.now(),w:+s.w||0,h:+s.h||0},full,thumb)
+          .then(function(shot){SHOTS[shot.id]=shot;c.shots++;},function(){c.lost++;});
+      });
+    });
+    return p;
+  }).then(function(){
+    bkMsg("Backup imported: "+plural(c.styles,"style change","style changes")+", "+plural(c.prompts,"saved prompt","saved prompts")+", "
+      +plural(c.favs,"new favorite","new favorites")+" and "+plural(c.shots,"new picture","new pictures")+"."
+      +(c.lost?" "+plural(c.lost,"picture","pictures")+" could not be added.":""));
+    say("Backup imported");
+  },function(e){
+    bkMsg(e&&e.code==="format"?"That file is not a Style Atlas backup."
+      :changed?"The backup could not be read all the way through. What was read has been added.":"That file could not be read.");
+  }).then(function(){
+    bkBusy=false;
+    if(!changed) return;
+    indexShots();rebuild();renderBar();render();renderPreview();
+    if(openSid){if(BYSID[openSid]) fillDrawer(); else closeDrawer();}
+  });
+}
+$("bk-export").addEventListener("click",exportBackup);
+$("bk-import").addEventListener("click",function(){if(!bkBusy) $("bk-file").click();});
+$("bk-file").addEventListener("change",function(){var f=(this.files||[])[0];this.value="";if(f) importBackup(f);});
 
 /* ---------- events ---------- */
 $("nav").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(b) setView(b.dataset.view);});
@@ -2173,9 +2475,13 @@ $("gal-file").addEventListener("change",function(){
   });
 })();
 document.addEventListener("paste",function(e){
-  if(!openSid||ed||lbId) return;
   var f=[].slice.call((e.clipboardData&&e.clipboardData.files)||[]).filter(function(x){return /^image\//.test(x.type);});
-  if(f.length){e.preventDefault();addImages(openSid,f);}
+  if(!f.length) return;
+  if(ed){if(ed.mode==="new"){e.preventDefault();setFrom(f[0]);}return;}
+  if(lbId||helpOpen||cmpOpen||slot) return;
+  if(openSid){e.preventDefault();addImages(openSid,f);return;}
+  /* A picture pasted on the style sheet starts a new style from it. */
+  if(loaded&&kind()==="styles"){e.preventDefault();openEditor("new");setFrom(f[0]);}
 });
 document.addEventListener("error",function(e){
   var t=e.target;
@@ -2275,6 +2581,9 @@ function openHelp(){
     :imgMode==="local"?" Pictures are kept in this browser only."
     :imgMode==="off"?" Pictures cannot be saved in this browser.":"";
   $("h-saved").textContent=a+b+" Anyone else who uses this app has a separate set of their own.";
+  var mine=ownCount();
+  $("bk-pics-label").textContent="Include my pictures ("+mine+")";$("bk-pics").disabled=!mine;
+  if(!bkBusy) bkMsg("");
   helpFocus=document.activeElement;helpOpen=true;
   $("h-scrim").hidden=false;$("help").hidden=false;
   $("h-body").scrollTop=0;$("h-close").focus();
@@ -2289,7 +2598,7 @@ $("h-close").addEventListener("click",closeHelp);
 $("h-scrim").addEventListener("click",closeHelp);
 
 function trap(e,root){
-  var f=[].filter.call(root.querySelectorAll("button:not([disabled]),input,select,textarea"),function(el){return el.offsetParent!==null;});
+  var f=[].filter.call(root.querySelectorAll("button:not([disabled]),input:not([disabled]),select,textarea,a[href]"),function(el){return el.offsetParent!==null;});
   if(!f.length) return;
   var first=f[0],last=f[f.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
@@ -2304,7 +2613,7 @@ document.addEventListener("keydown",function(e){
   }
   if(helpOpen){
     if(e.key==="Escape"){e.preventDefault();closeHelp();}
-    else if(e.key==="Tab"){e.preventDefault();$("h-close").focus();}
+    else if(e.key==="Tab") trap(e,$("help"));
     return;
   }
   if(lbId){

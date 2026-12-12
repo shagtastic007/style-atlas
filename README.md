@@ -12,6 +12,7 @@ Pick a style, say what the picture shows, and copy the finished prompt into your
 - **Shortcuts**: reusable bits of text (a character sheet layout is included) that you switch on to add to the end of every prompt.
 - **Compare**: pick two to four styles and see them side by side with their pictures, using one subject for all of them.
 - **Your own styles**: add, edit and delete styles and categories.
+- **Style from a picture**: drop a picture on the page or into New style. The app gives you an instruction to paste with the picture into an AI chat such as ChatGPT, Claude or Gemini, and the answer fills in the new style. The app itself does not send the picture anywhere.
 - **Random**: spins through the styles on screen and opens the one it stops on.
 - **Size**: a slider sets how large the style cards are.
 - **Examples**: some styles come with a built-in example picture showing the look. Select the large picture of an open style to zoom in.
@@ -22,6 +23,8 @@ Pick a style, say what the picture shows, and copy the finished prompt into your
 ## Where your changes are saved
 
 Everything you add (styles, favorites, shortcuts, saved prompts and pictures) is stored in your own browser on your own device. Nothing is uploaded, and nobody else sees it. Clearing the browser's site data for this page removes it.
+
+To keep a copy or move to another browser or device, open How this works and choose Export backup. It saves one file with your styles, favorites, shortcuts, saved prompts and, if you choose, your pictures. Import backup reads that file back in and adds it to what is already there.
 
 ## Files
 
