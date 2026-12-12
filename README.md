@@ -42,3 +42,5 @@ The app has no build step and no server code. Host the files on any static web h
 ## Credits
 
 The original 286 styles are based on the [Krea 2 Styles / Wildcards list](https://www.reddit.com/r/StableDiffusion/comments/1uzdj7o/krea_2_styles_wildcards_txt/) shared on r/StableDiffusion. Thank you to the person who put that list together and published it.
+
+Every prompt, including those from the original Reddit list, has been reviewed, tested and tuned to get better results. Additional styles were added by Shagtastic.
