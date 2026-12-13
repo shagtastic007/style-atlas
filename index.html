@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Style Atlas</title>
-<meta name="claude:search" content="Style Atlas: a searchable library of 365 art-style prompts for AI image generators, grouped by category, each with an example picture. Type a subject, pick a style and copy the finished prompt; switch between Styles, Gallery and Prompts views, or spin Random. Formerly Krea 2 Style Library. Also called a prompt library, style gallery or style reference.">
+<meta name="claude:search" content="Style Atlas: a searchable library of 400 art-style prompts for AI image generators, grouped by category, each with an example picture. Type a subject, pick a style and copy the finished prompt; switch between Styles, Gallery and Prompts views, or spin Random. Formerly Krea 2 Style Library. Also called a prompt library, style gallery or style reference.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1063,7 +1063,7 @@ function rebuild(){
     it.cat=c.key;
   });
   DATA=list;BYSID={};
-  DATA.forEach(function(it){BYSID[it.sid]=it;it.hay=fold(it.name+" "+it.text+" "+(it.build||"")+" "+byKey[it.cat].label)+(it.num?" "+pad(it.num):"");});
+  DATA.forEach(function(it){BYSID[it.sid]=it;it.hay=fold(it.name+" "+it.text+" "+(it.build||"")+" "+((it.src&&it.src.find)||"")+" "+byKey[it.cat].label)+(it.num?" "+pad(it.num):"");});
 }
 
 /* ---------- saving ---------- */
@@ -2683,6 +2683,8 @@ fetch("prompts.json",{cache:"no-cache"}).then(function(r){if(!r.ok) throw new Er
     if(typeof b.cut!=="number") b.cut=b.text.length;
     if(!Array.isArray(b.refs)) b.refs=[];
     b.build=typeof b.build==="string"?b.build.trim().slice(0,1200):"";
+    /* "find": extra search words (film and show titles) that stay out of the prompt text */
+    b.find=Array.isArray(b.find)?b.find.filter(function(x){return typeof x==="string";}).slice(0,12).join(" ").slice(0,400):"";
     if(typeof b.img==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(b.img)){
       SHOTS["ex-"+b.sid]={id:"ex-"+b.sid,sid:b.sid,at:0,w:0,h:0,thumb:"examples/t/"+b.img+".jpg",full:"examples/"+b.img+".jpg",a:null,builtin:true};
       /* "more": further built-in pictures for the same style. They follow the first one in the style's pictures. */

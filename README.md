@@ -1,6 +1,6 @@
 # Style Atlas
 
-A browser app for building AI image prompts from a library of 365 art styles in nine categories: Anime, Cartoon, Comics, Drawing, Photography, Film, Design, Digital Painting and Painting.
+A browser app for building AI image prompts from a library of 400 art styles in nine categories: Anime, Cartoon, Comics, Drawing, Photography, Film, Design, Digital Painting and Painting.
 
 Pick a style, say what the picture shows, and copy the finished prompt into your image generator. The example pictures were made with Krea 2, and the prompts have also been tried in ChatGPT. This app was first called Krea 2 Style Library.
 
